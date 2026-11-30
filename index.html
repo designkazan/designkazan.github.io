@@ -90,6 +90,79 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 46%;
+      display: block;
+    }
+    .hero-lights {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-spark {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      animation: spark-drift var(--dur) linear var(--delay) infinite alternate;
+      will-change: transform;
+    }
+    .hero-spark-core {
+      display: block;
+      width: var(--sz);
+      height: var(--sz);
+      margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(255, 228, 160, 0.95) 0%,
+        rgba(232, 197, 110, 0.55) 32%,
+        rgba(196, 162, 101, 0.12) 58%,
+        rgba(196, 162, 101, 0) 72%);
+      animation: spark-breathe var(--bdur) ease-in-out var(--bdelay) infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes spark-drift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(var(--dx), var(--dy), 0); }
+    }
+    @keyframes spark-breathe {
+      0%, 100% { opacity: var(--omin); transform: scale(calc(var(--sc) * 0.82)); }
+      50%      { opacity: var(--omax); transform: scale(var(--sc)); }
+    }
+    .hero-logo {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      height: 54%;
+      width: auto;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 1;
+      filter: none;
+      transform: translate(-50%, -50%) scale(1);
+      animation: logo-reveal 2.8s ease-in-out 0.15s both;
+    }
+    @keyframes logo-reveal {
+      from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translate(-50%, -50%) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        filter: none;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    /* Wait until the logo image is ready, so the fade-in is not missed */
+    html.js:not(.is-hero-ready) .hero-logo {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translate(-50%, -50%) scale(0.92);
+      animation: none;
+    }
+    html.js:not(.is-hero-ready) .hero-spark,
+    html.js:not(.is-hero-ready) .hero-spark-core {
+      animation-play-state: paused;
     }
     .hero-copy {
       padding: 28px 28px 8px;
@@ -249,13 +322,6 @@
       line-height: 1.7;
       color: var(--ink);
     }
-    figcaption.caption .name {
-      font-weight: 700;
-    }
-    figcaption.caption .sep {
-      color: var(--gold);
-      padding: 0 0.35em;
-    }
 
     /* Story */
     .story-wrap {
@@ -407,6 +473,12 @@
     .reveal { }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
+      .hero-logo {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: translate(-50%, -50%) scale(1) !important;
+      }
+      .hero-lights { display: none; }
     }
     @media (max-height: 700px) {
       .hero-frame { aspect-ratio: 16 / 11; }
@@ -419,7 +491,9 @@
   <div class="page">
     <header class="first">
       <div class="hero-frame">
-        <img class="hero-photo" src="img/hero.jpg" alt="花山紙紮設計品牌標誌，霧中遠山與溫暖光點" width="1536" height="1152">
+        <img class="hero-photo" src="img/hero_bg_v3.jpg" alt="霧中遠山的晨光山景" width="1536" height="1152">
+        <div class="hero-lights" id="hero-lights" aria-hidden="true"></div>
+        <img class="hero-logo" src="img/logo_official.png" alt="花山紙紮設計" width="191" height="250">
       </div>
       <div class="hero-copy">
         <h1>花山紙紮設計<span class="en">Design Kazan</span></h1>
@@ -467,37 +541,37 @@
           <button type="button" class="work-open" data-src="img/work1.jpg" aria-label="放大作品：紙紮手錶">
             <img src="img/work1.jpg" alt="紙紮手錶" width="1477" height="1108">
           </button>
-          <figcaption class="caption"><span class="name">手錶</span><span class="sep">｜</span>把熟悉的時分，好好留下</figcaption>
+          <figcaption class="caption">把熟悉的時分，好好留下</figcaption>
         </figure>
         <figure class="work work--portrait">
           <button type="button" class="work-open" data-src="img/work2.jpg" aria-label="放大作品：紙紮貓">
             <img src="img/work2.jpg" alt="紙紮貓" width="776" height="804">
           </button>
-          <figcaption class="caption"><span class="name">紙貓</span><span class="sep">｜</span>熟悉的模樣，靜靜陪在身邊</figcaption>
+          <figcaption class="caption">熟悉的模樣，靜靜陪在身邊</figcaption>
         </figure>
         <figure class="work">
           <button type="button" class="work-open" data-src="img/work3.jpg" aria-label="放大作品：紙紮特斯拉">
             <img src="img/work3.jpg" alt="紙紮特斯拉" width="1478" height="1108">
           </button>
-          <figcaption class="caption"><span class="name">特斯拉</span><span class="sep">｜</span>把愛車一起帶上路</figcaption>
+          <figcaption class="caption">把愛車一起帶上路</figcaption>
         </figure>
         <figure class="work">
           <button type="button" class="work-open" data-src="img/work4.jpg" aria-label="放大作品：紙紮重機">
             <img src="img/work4.jpg" alt="紙紮重機" width="1478" height="1108">
           </button>
-          <figcaption class="caption"><span class="name">重機</span><span class="sep">｜</span>風還在，路也還在</figcaption>
+          <figcaption class="caption">風還在，路也還在</figcaption>
         </figure>
         <figure class="work">
           <button type="button" class="work-open" data-src="img/work5.jpg" aria-label="放大作品：紙紮泳池別墅">
             <img src="img/work5.jpg" alt="紙紮泳池別墅" width="1478" height="1108">
           </button>
-          <figcaption class="caption"><span class="name">泳池別墅</span><span class="sep">｜</span>把家的樣子，完整留下</figcaption>
+          <figcaption class="caption">把家的樣子，完整留下</figcaption>
         </figure>
         <figure class="work">
           <button type="button" class="work-open" data-src="img/work6.jpg" aria-label="放大作品：紙紮客廳">
             <img src="img/work6.jpg" alt="紙紮客廳" width="1478" height="1108">
           </button>
-          <figcaption class="caption"><span class="name">客廳</span><span class="sep">｜</span>日常的溫度，一樣都在</figcaption>
+          <figcaption class="caption">日常的溫度，一樣都在</figcaption>
         </figure>
       </div>
     </section>
@@ -556,6 +630,60 @@
   </div>
 
   <script>
+    (function () {
+      var root = document.getElementById("hero-lights");
+      if (!root) return;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) return;
+      var s = 20261201;
+      function rnd() {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        return s / 4294967296;
+      }
+      var html = "";
+      var n = 32;
+      for (var i = 0; i < n; i++) {
+        var size = (i % 5 === 0) ? (28 + rnd() * 28) : (8 + rnd() * 22);
+        var x = rnd() * 100;
+        var y = rnd() * 100;
+        var dx = ((rnd() - 0.5) * 22).toFixed(2) + "%";
+        var dy = (-10 - rnd() * 20).toFixed(2) + "%";
+        var dur = (12 + rnd() * 16).toFixed(2) + "s";
+        var delay = (-rnd() * 20).toFixed(2) + "s";
+        var bdur = (3.2 + rnd() * 4.2).toFixed(2) + "s";
+        var bdelay = (-rnd() * 6).toFixed(2) + "s";
+        var omin = (0.12 + rnd() * 0.22).toFixed(2);
+        var omax = (0.5 + rnd() * 0.45).toFixed(2);
+        var sc = (0.75 + rnd() * 0.55).toFixed(2);
+        html += '<span class="hero-spark" style="--x:' + x.toFixed(2) + "%;--y:" + y.toFixed(2) +
+          "%;--dx:" + dx + ";--dy:" + dy + ";--dur:" + dur + ";--delay:" + delay +
+          ";--sz:" + size.toFixed(1) + "px;--bdur:" + bdur + ";--bdelay:" + bdelay +
+          ";--omin:" + omin + ";--omax:" + omax + ";--sc:" + sc +
+          '"><span class="hero-spark-core"></span></span>';
+      }
+      root.innerHTML = html;
+    })();
+
+    (function () {
+      var armed = false;
+      function arm() {
+        if (armed) return;
+        armed = true;
+        document.documentElement.classList.add("is-hero-ready");
+      }
+      var logo = document.querySelector(".hero-logo");
+      if (!logo) { arm(); return; }
+      if (logo.decode) {
+        logo.decode().then(arm).catch(arm);
+      } else if (logo.complete) {
+        arm();
+      } else {
+        logo.addEventListener("load", arm);
+        logo.addEventListener("error", arm);
+      }
+      setTimeout(arm, 1800);
+    })();
+
     (function () {
       var box = document.getElementById("lightbox");
       if (!box) return;
