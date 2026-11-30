@@ -1,0 +1,22 @@
+{
+  "name": "花山名片",
+  "short_name": "花山名片",
+  "start_url": "/card/",
+  "scope": "/card/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "icon-192-20261201.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512-20261201.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
